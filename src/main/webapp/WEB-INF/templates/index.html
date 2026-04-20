@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>RikkeiMall - Trang chủ</title>
+    <style>
+        body.light {
+            background-color: #ffffff;
+            color: #000000;
+            font-family: Arial, sans-serif;
+        }
+        body.dark {
+            background-color: #121212;
+            color: #ffffff;
+            font-family: Arial, sans-serif;
+        }
+        header {
+            text-align: center;
+            margin-top: 20px;
+        }
+        main {
+            text-align: center;
+            margin-top: 40px;
+        }
+        button {
+            margin: 10px;
+            padding: 10px 20px;
+            border: none;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+        button[value="light"] {
+            background-color: #f0f0f0;
+            color: #000;
+        }
+        button[value="dark"] {
+            background-color: #333;
+            color: #fff;
+        }
+    </style>
+</head>
+<body th:class="${theme}">
+<header>
+    <h1>Chào mừng đến RikkeiMall</h1>
+</header>
+
+<main>
+    <p>Chọn chế độ hiển thị:</p>
+    <form th:action="@{/change-theme}" method="post">
+        <button type="submit" name="theme" value="light"> Light Mode</button>
+        <button type="submit" name="theme" value="dark"> Dark Mode</button>
+    </form>
+</main>
+</body>
+</html>
